@@ -14,12 +14,12 @@ An argument command represents the `RequiredArgumentNode` via Brigadier, and app
 One thing you'd inevitably notice with this command API is, the interfaces themselves do not request metadata such as the actual name of the command node. So how does Impactor know how to name my command? Simply put, Impactor makes use of a set of annotations that are meant to describe its intended metadata.
 
 The available annotations for command node metadata are:
-| Annotation | Description |
-|:--------------------------:|----------------------|
-| Command Path | Specifies the parent tree path used to get to your command |
-| Alias | Specifies the root name for your command, as well as any additional aliases |
-| Permission | Specifies a permission imposed on the command |
-| Restricted Executor | Specifies the sources capable of executing this command |
+| Annotation | Required | Description |
+|:--------------------------:|:--------:|----------------------|
+| Command Path | No | Specifies the parent tree path used to get to your command |
+| Alias | Yes | Specifies the root name for your command, as well as any additional aliases |
+| Permission | No | Specifies a permission imposed on the command |
+| Restricted Executor | No | Specifies the sources capable of executing this command |
 
 Detailed examples of these annotations in use can be found via the [Impactor Cookbook](https://github.com/NickImpact/Impactor/wiki/commands).
 
