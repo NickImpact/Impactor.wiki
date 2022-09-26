@@ -47,3 +47,11 @@ Additionally, we've imposed a restriction against the command, where the source 
 Further examples can be found via the [Impactor Cookbook](https://github.com/NickImpact/Impactor/wiki/commands).
 
 # Registering a Command
+To register a command with Impactor, we must listen to the [`CommandRegistrationEvent`](https://github.com/NickImpact/Impactor/blob/5.0.x/api/src/main/java/net/impactdev/impactor/api/commands/CommandRegistrationEvent.java). This event is fired via Impactor's own event bus, and can be subscribed to using the following line: `Impactor.instance().events().subscribe(CommandRegistrationEvent.class, event -> {})`
+
+This event then allows you to declare a variable amount of arguments you wish to create and register with the game itself, all you have to do is provide the instances. Using our basic example above, we can register our command with Impactor and Minecraft itself using the following:
+```Java
+Impactor.instance().events().subscribe(CommandRegistrationEvent.class, event -> event.register(new ExampleCommand()));
+```
+
+That's effectively all there is to it! Do note that per the game logic, this event could be called multiple times during a server's lifecycle. This is due to data packs being capable of being reloaded, which Minecraft then rebuilds the command tree as a result. This is expected behavior, and Impactor will rebuild your commands as necessary.
