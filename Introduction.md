@@ -5,6 +5,8 @@ Welcome to the Impactor API Wiki. You can find additional information regarding 
 ### API Components
 Impactor provides API components for a wide range of utility. The goal of this API is to simplify the code you need to write, when writing code that is meant to target multiple platforms. As such, Impactor targets the base vanilla game code in a variety of scenarios.
 
+While most of Impactor stands as utility code aimed to help you write less code, the goal with 5.0.0 was to provide easy to use vanilla components that are capable of direct vanilla translation.
+
 ***
 
 ### Proxies
