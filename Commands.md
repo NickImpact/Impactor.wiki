@@ -43,3 +43,7 @@ public class Example implements ImpactorCommand {
 Overall, this looks quite simple, but achieves a set of aspects. Via `CommandPath` and `Alias`, we've generated a root command node named `impactor`, which is a generated literal command node which features no executor. Following, we have our base node we created here registered as `example`, featuring an alias redirect registered as `e`. So calling `impactor e` is the same as calling `impactor example`!
 
 Additionally, we've imposed a restriction against the command, where the source of the command must have the given permission `impactor.commands.example`. And lastly, we've also told the executor of the command to only allow players to be capable of running this particular command node. Given this, the console in this case is unable to run this new command we generated.
+
+Further examples can be found via the [Impactor Cookbook](https://github.com/NickImpact/Impactor/wiki/commands).
+
+# Registering a Command
