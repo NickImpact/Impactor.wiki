@@ -33,8 +33,9 @@ Below, you can observe a basic command simulating these features:
 public class Example implements ImpactorCommand {
 
     @Override
-    public CommandExecutor executor() {
-        return context -> CommandResult.successful();
+    public CommandResult execute(Context context) {
+        CommandContext<CommandSourceStack> ctx = context.require(COMMAND_CONTEXT);
+        return CommandResult.successful();
     }
 
 }
