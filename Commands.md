@@ -23,6 +23,11 @@ The available annotations for command node metadata are:
 
 Detailed examples of these annotations in use can be found via the [Impactor Cookbook](https://github.com/NickImpact/Impactor/wiki/commands).
 
+### Permissions
+When it comes to permissions, Impactor makes use of providers where available. If a provider is not capable of being found (aka plugins like vault or the sponge permissions service), Impactor will default to a No-Op solution which simply returns true for all permissions checks.
+
+Additionally, permissions can be checked two different ways with Impactor. One during the command requirement phase, or during the command execution phase. The main difference between these two phases is handled via Brigadier. During the lookup phase, if a player does not satisfy the requirement, the command basically does not exist to them, and the execution of said command will act as if it doesn't exist. If you choose to use the execution phase, this will show the command to the user if they try to execute it, but should they fail the permission check, be informed of the invalid permission requirement. By default, Impactor uses the lookup phase.
+
 ### Basic Example
 Below, you can observe a basic command simulating these features:
 ```Java
