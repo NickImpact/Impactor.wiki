@@ -16,3 +16,39 @@ When it comes to placeholder resolution, this is where you'll want to make use o
 Impactor provides a small set of default placeholders should their need become required. Their keys and descriptions are available below...
 
 ## Core Module
+| Key | Description | Context Requests |
+|:-------|:-------------|:---------|
+| impactor:tps | Specifies the current Ticks/Second of the server at the exact moment the placeholder resolves | |
+| impactor:mspt | Specifies the average time it is currently taking to process a single server tick (aim is below 50) | |
+| impactor:memory_used | The amount of RAM currently in use | |
+| impactor:memory_allocated | The amount of RAM currently allocated | |
+| impactor:memory_total | The maximum amount of RAM available to the Server | |
+| impactor:name | The name of the given source, if available | PlatformSource |
+| impactor:uuid | The UUID of the given source, if available | PlatformSource |
+
+## Economy Module
+The following placeholders all belong to the economy module...
+
+| Key | Argument Chain | Description | Context Requirements |
+|:-------|:-------------|:---------|:---------|
+| impactor:currency | | Specifies the plural name of a given Currency | Currency |
+| impactor:account | balance | Indicates the current balance of the given Account | Account |
+| | name | The name of the account holder | Account |
+| | uuid | The uuid of the account holder | Account |
+| impactor:baltop | ranking | The integer value of the current list position of baltop | Integer |
+| impactor:economy_transaction | type | The type of transaction to occur | TransactionContext/TransferTransactionContext |
+| | before | The balance of the account before the transaction | Currency + TransactionContext |
+| | after | The balance of the account after the transaction | Currency + TransactionContext |
+| | result | The overall result of the transaction | TransactionContext |
+| | source before | The balance of the source account prior to a transfer action | Currency + TransferTransactionContext |
+| | source after| The balance of the source account after a transfer action | Currency + TransferTransactionContext |
+| | recipient before | The balance of the recipient account prior to a transfer action | Currency + TransferTransactionContext |
+| | recipient after | The balance of the recipient account after a transfer action | Currency + TransferTransactionContext |
+
+## Translations 
+| Key | Argument | Description | Context Requirements |
+|:-------|:-------------|:---------|:---------|
+| impactor:language | id | The language tag of a particular locale (e.g. en_US) | LanguageInfo |
+| | name | The display name of a particular language | LanguageInfo |
+| | progress | The amount of progress made into translating a particular language | LanguageInfo |
+| | contributor | The name of a contributor for a language | String + LanguageInfo |
