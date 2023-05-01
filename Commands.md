@@ -1,3 +1,4 @@
+## Generic Details
 When it comes to commands with Impactor, 99% of the code you will write will be based entirely on the Cloud Command Framework, with documentation available widely [here](https://github.com/Incendo/cloud/blob/master/docs/README.adoc). These documents will show you the workflow required to create a command with Cloud and Impactor.
 
 ## Where Impactor Comes In
