@@ -56,30 +56,3 @@ SkullStack player = ImpactorItemStack.skull()
 
 # Custom Item Stacks
 As we can see with the [`SkullStack`](https://github.com/NickImpact/Impactor/blob/5.0.x/api/src/main/java/net/impactdev/impactor/api/items/extensions/SkullStack.java), this type of stack is actually an extension of the `ImpactorItemStack`. It specifies a few additional details about the resulting ItemStack, and is capable of being built just like any other ItemStack.
-
-# Translating an ItemStack
-Due to the tie ins with the vanilla game, any `ImpactorItemStack` is capable of being translated in a 1:1 manner into a native Minecraft ItemStack. The method for achieving this is up to the implementation per extension to apply the necessary NBT tags required. Most of this work is done for you via [`AbstractedItemStack`](https://github.com/NickImpact/Impactor/blob/5.0.x/api/src/main/java/net/impactdev/impactor/api/items/AbstractedItemStack.java), which takes care of all the base fields specified in `ImpactorItemStack`. Your custom item stack types should extend this parent to simplify the work load required. For instance, the implementation for a `BookStack` runs this code to apply its set of additional metadata to the Minecraft target:
-```Java
-@Override
-public ItemStack asMinecraftNative() {
-    ItemStack stack = super.asMinecraftNative();
-    CompoundTag nbt = stack.getOrCreateTag();
-    nbt.putString("author", this.author);
-    nbt.putInt("generation", this.generation.ordinal());
-
-    int max = this.pages.lastKey();
-    ListTag pages = new ListTag();
-    for(int i = 1; i <= max; i++) {
-        @Nullable Component result = this.pages.get(i);
-        pages.add(StringTag.valueOf(GsonComponentSerializer.gson().serialize(
-                Optional.ofNullable(result).orElse(Component.empty())
-        )));
-    }
-
-    nbt.putString("title", "Impactor Generated Book");
-    nbt.put("pages", pages);
-    return stack;
-}
-```
-
-With these translated item stacks, you can translate them to platform requirements as necessary. Otherwise, through `PlatformPlayer`, Impactor provides native support for offering a target player an ImpactorItemStack, alleviating the need for you to need to translate the item yourself. However, this method is still provided should the need arise.
