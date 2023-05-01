@@ -13,15 +13,7 @@ Detailed information about each component can be found via the side bar.
 
 ### Proxies
 Impactor's API is considered mostly compatible with proxy software, such as Velocity and BungeeCord. Due to the tie ins with the vanilla game, the following API components are not compatible on a proxy:
-* [Configuration](https://github.com/NickImpact/Impactor/wiki/config)
-* [Commands](https://github.com/NickImpact/Impactor/wiki/commands)
-* [Economy](https://github.com/NickImpact/Impactor/wiki/economy)
 * [Items](https://github.com/NickImpact/Impactor/wiki/items)
-* [Placeholders](https://github.com/NickImpact/Impactor/wiki/placeholders)
-* [Platform Metadata](https://github.com/NickImpact/Impactor/wiki/platforms)
 * [Scoreboards](https://github.com/NickImpact/Impactor/wiki/scoreboards)
-* [Storage](https://github.com/NickImpact/Impactor/wiki/storage)
-* [Task Scheduling](https://github.com/NickImpact/Impactor/wiki/scheduling)
-* [Translations](https://github.com/NickImpact/Impactor/wiki/translations)
 * [UI Views](https://github.com/NickImpact/Impactor/wiki/uis)
  
