@@ -9,7 +9,9 @@ The following elements detail the individual API components necessary to make a 
 
 ### Scoreboard
 Represents the basic configuration of a scoreboard that can be viewed by a player. Scoreboards are made up of 3 main components. These components are as follows:
-[Objectives](https://github.com/NickImpact/Impactor/wiki/)
+
+* [Objectives](https://github.com/NickImpact/Impactor/wiki/Scoreboards#objective)
+* [Lines](https://github.com/NickImpact/Impactor/wiki/Scoreboards#objective)
 
 ### Objective
 
